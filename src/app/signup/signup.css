@@ -1,173 +1,129 @@
 
-/* Full page gradient background */
-body, html {
+
+/* Base page styles */
+html, body {
   height: 100%;
   margin: 0;
   padding: 0;
-
-  /* Page gradient */
-  /* background: linear-gradient(130deg, #9c77c4, #6e505f); */
-  background-repeat: no-repeat;
-  background-size: cover;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #f4f7fb 0%, #e9eef7 100%);
+  color: #1b1b1b;
+}
 
+.signup-page {
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  padding: 28px;
 }
 
-
-
-
-
-/* Center the signup card */
-.signup-container {
-  width: 350px;
-  margin: 60px auto;
-  padding: 30px;
-  border-radius: 12px;
-
-  /* Gradient background */
-  background: linear-gradient(130deg, #d5c6e4, #a46b88);
-  color: #da0909;
-
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  animation: fadeIn 0.5s ease-in-out;
-}
-
-/* Heading */
-.signup-container h2 {
-  text-align: center;
-  margin-bottom: 25px;
-  font-size: 24px;
-  font-weight: 600;
-  color: #070707;
-}
-
-/* Form fields */
-.signup-container div {
-  margin-bottom: 18px;
-}
-
-.signup-container label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 500;
-  color: #100f0f;
-  font-size: 14px;
-}
-
-/* Input styles */
-.signup-container input {
+.signup-wrapper {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 6px;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.brand-panel {
+  border-radius: 14px;
+  padding: 48px 32px;
+  background: linear-gradient(135deg, #6d5bd0 0%, #9b6bd8 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  box-shadow: 0 12px 30px rgba(85, 84, 110, 0.12);
+}
+
+.brand-content h1 {
+  margin: 0 0 8px 0;
+  font-size: 36px;
+  line-height: 1.05;
+}
+
+.brand-content p {
+  margin: 0;
+  opacity: 0.95;
+  font-size: 16px;
+}
+
+.form-panel {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+}
+
+.form-panel h2 {
+  margin: 0 0 18px 0;
+  font-size: 22px;
+  color: #111827;
+}
+
+
+
+.field { margin-bottom: 14px; }
+.field label { display:block; margin-bottom:6px; font-size:13px; color:#374151; }
+.field input {
+  width:100%;
+  padding: 12px 14px;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
   font-size: 14px;
   outline: none;
-  background: rgba(255, 255, 255, 0.1); /* semi-transparent for gradient effect */
-  color: #fff;
-  transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+  transition: box-shadow .18s ease, border-color .18s ease;
 }
+.field input::placeholder { color: #9aa3b2; }
+.field input:focus { box-shadow: 0 6px 18px rgba(99,102,241,0.08); border-color: #a78bfa; }
 
-.signup-container input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+.error { color: #ef4444; font-size: 13px; margin-top:6px; }
+
+.primary {
+  width:100%;
+  padding: 12px 14px;
+  background: linear-gradient(90deg,#6d28d9,#8b5cf6);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:6px;
 }
+.primary:disabled { opacity:0.6; cursor:not-allowed; }
 
-.signup-container input:focus {
-  border-color: #fff;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.2);
-}
+.terms { font-size:12px; color:#6b7280; margin-top:10px; }
+.terms a { color:#4f46e5; text-decoration:underline; }
 
-/* Error message */
-.error {
-  color: #f20f0f;
-  font-size: 15px;
-  margin-top: 4px;
-}
+.login-link { margin-top:12px; font-size:14px; color:#374151; }
+.login-link a { color:#4f46e5; text-decoration:none; font-weight:600; }
 
-/* Button styling */
-button {
-  width: 100%;
-  padding: 12px;
-  background: linear-gradient(130deg, #2cea17, #5b8852);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
-}
-
-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-  background: linear-gradient(135deg, #ff4b2b, #ff416c);
-}
-
-button:disabled {
-  background: #999;
-  cursor: not-allowed;
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-
-
-
-.login-link {
-  margin-top: 20px;
-  margin-left: 40px;
-  font-size: 15px;
-  font-family:Verdana, Geneva, Tahoma, sans-serif;
-}
-.login-link a {
-  color: rgb(248, 249, 248);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-
-/* Modal background */
-/* Toast (top-right, green) */
+/* Toast */
 .toast {
   position: fixed;
-  top: 24px;
-  right: 24px;
-  left: auto;
-  transform: none;
-  background: linear-gradient(135deg, #2ecc71, #1fa34a);
+  top: 22px;
+  right: 22px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
   color: #fff;
   padding: 10px 14px;
   border-radius: 8px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+  box-shadow: 0 8px 24px rgba(2,6,23,0.2);
   z-index: 1100;
-  min-width: 260px;
-  max-width: 380px;
+  min-width: 240px;
 }
+.toast-message { flex:1; font-size:14px; }
+.toast-actions button { background: transparent; border: 1px solid rgba(255,255,255,0.18); color: #fff; padding:6px 10px; border-radius:6px; cursor:pointer; }
+.toast-actions button:hover { background: rgba(255,255,255,0.04); }
 
-.toast-message {
-  flex: 1;
-  font-size: 14px;
-}
-
-.toast-actions button {
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.18);
-  color: #fff;
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.toast-actions button:hover {
-  background: rgba(255,255,255,0.04);
+@media (max-width: 880px) {
+  .signup-wrapper { grid-template-columns: 1fr; }
+  .brand-panel { order: -1; min-height: 180px; padding: 24px; border-radius: 10px; }
+  .form-panel { padding: 20px; }
 }

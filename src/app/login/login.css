@@ -1,140 +1,74 @@
-.login-container {
-  width: 350px;
-  margin: 60px auto;
-  padding: 30px;
-  border-radius: 12px;
-  background: linear-gradient(130deg, #d5c6e4, #a46b88);
-  color: #ffffff;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+/* Base page styles */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #f4f7fb 0%, #e9eef7 100%);
+  color: #1b1b1b;
 }
 
-.login-container h2 {
-  text-align: center;
-  margin-bottom: 25px;
-  font-size: 24px;
-  font-weight: 600;
-  color: #070707;
-}
-
-.login-container label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 500;
-  color: #090909;
-}
-
-.login-container input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 6px;
-  font-size: 14px;
-  outline: none;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  transition: border 0.3s, box-shadow 0.3s;
-}
-
-.login-container input:focus {
-  border-color: #fff;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.error {
-  color: #ea0d0d;
-  font-size: 15px;
-  margin-top: 4px;
-}
-
-.button-group {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.button-group button {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.button-group button[type="submit"] {
-  background: linear-gradient(135deg, #ff416c, #ff4b2b);
-  color: #fff;
-}
-
-.button-group button[type="submit"]:hover {
-  background: linear-gradient(135deg, #ff4b2b, #ff416c);
-}
-
-.button-group button[type="button"] {
-  background: #888;
-  color: #fff;
-}
-
-.button-group button[type="button"]:hover {
-  background: #555;
-}
-
-
-
-.signup-link {
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
-  margin-top: 1rem;
-  text-align: center;
-  font-size: 0.9rem;
-}
-.signup-link a {
-  color: #0afc42;
-  text-decoration: underline;
-}
-
-
-
-/* Toast */
-.toast {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  left: auto;
-  transform: none;
-  background: linear-gradient(135deg, #2ecc71, #1fa34a);
-  color: #fff;
-  padding: 10px 14px;
-  border-radius: 8px;
+.auth-page {
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
-  z-index: 1100;
-  min-width: 260px;
-  max-width: 380px;
+  justify-content: center;
+  padding: 28px;
 }
 
-.toast-message {
-  flex: 1;
-  font-size: 14px;
+.auth-wrapper {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 28px;
+  align-items: stretch;
 }
 
-.toast-actions button {
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.18);
+.brand-panel {
+  border-radius: 14px;
+  padding: 48px 32px;
+  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
   color: #fff;
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
 }
 
-.toast-actions button:hover {
-  background: rgba(255,255,255,0.04);
-}
+.brand-content h1 { margin: 0 0 8px 0; font-size: 36px; line-height: 1.05; }
+.brand-content p { margin: 0; opacity: 0.9; font-size: 16px; }
 
-/* Danger (red) variant */
-.toast.toast-danger {
-  background: linear-gradient(135deg, #ff6b6b, #e11d48);
-}
+.form-panel { background: #ffffff; border-radius: 12px; padding: 28px; box-shadow: 0 8px 24px rgba(31, 41, 55, 0.08); }
+.form-panel h2 { margin: 0 0 18px 0; font-size: 22px; color: #111827; }
+
+
+
+.field { margin-bottom:14px; }
+.field label { display:block; margin-bottom:6px; font-size:13px; color:#374151; }
+.field input { width:100%; padding:12px 14px; border:1px solid #e6e9ef; border-radius:8px; font-size:14px; outline:none; transition:box-shadow .18s ease, border-color .18s ease; }
+.field input::placeholder { color:#9aa3b2; }
+.field input:focus { box-shadow:0 6px 18px rgba(99,102,241,0.08); border-color:#a78bfa; }
+
+.error { color:#ef4444; font-size:13px; margin-top:6px; }
+
+.actions-row { display:flex; gap:10px; align-items:center; margin-top:6px; }
+.primary { flex:1; padding:12px 14px; background:linear-gradient(90deg,#6d28d9,#8b5cf6); color:#fff; border:none; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; }
+.primary:disabled { opacity:0.6; cursor:not-allowed; }
+.link { background:transparent; border:none; color:#6b7280; cursor:pointer; font-weight:600; }
+
+.secondary-row { display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
+.ghost { background:#f3f4f6; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; }
+.signup-link { margin:0; font-size:14px; color:#374151; }
+.signup-link a { color:#4f46e5; text-decoration:none; font-weight:600; }
+
+/* Toast */
+.toast { position: fixed; top:22px; right:22px; background: linear-gradient(135deg, #22c55e, #16a34a); color:#fff; padding:10px 14px; border-radius:8px; display:flex; align-items:center; gap:12px; box-shadow:0 8px 24px rgba(2,6,23,0.2); z-index:1100; min-width:240px; }
+.toast-message { flex:1; font-size:14px; }
+.toast-actions button { background:transparent; border:1px solid rgba(255,255,255,0.18); color:#fff; padding:6px 10px; border-radius:6px; cursor:pointer; }
+.toast-actions button:hover { background: rgba(255,255,255,0.04); }
+.toast.toast-danger { background: linear-gradient(135deg,#ff6b6b,#e11d48); }
+
+@media (max-width:880px) { .auth-wrapper { grid-template-columns:1fr; } .brand-panel { order:-1; min-height:160px; padding:20px; border-radius:10px; } .form-panel { padding:20px; } }
+

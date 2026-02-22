@@ -1,46 +1,47 @@
-<div class="login-container">
-  <h2>Login</h2>
-
-  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-    <!-- Email -->
-    <div>
-      <label for="email">Email</label>
-      <input id="email" type="email" formControlName="email" placeholder="ex-susheel@gmail.com" />
-      <div class="error" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
-        Enter a valid email
+<div class="auth-page">
+  <div class="auth-wrapper">
+    <aside class="brand-panel" aria-hidden="true">
+      <div class="brand-content">
+        <h1>Welcome Back</h1>
+        <p>Sign in to continue to TMS and manage your tasks.</p>
       </div>
-    </div>
+    </aside>
 
-    <!-- Password -->
-    <div>
-      <label for="password">Password</label>
-      <input id="password" type="password" formControlName="password" placeholder="********" />
-      <div class="error" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
-        Password must be at least 6 characters
-      </div>
-    </div>
+    <main class="form-panel">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+        <h2>Login</h2>
 
-    <!-- Buttons -->
-    <div class="button-group">
-      <button type="submit" [disabled]="loginForm.invalid || isLoading">
-        {{ isLoading ? 'Logging in...' : 'Login' }}
-      </button>
-      <button type="button" (click)="onReset()">Reset</button>
-      <button type="button" (click)="onBack()">Back</button>
-    </div>
-  </form>
+        <!-- Social sign-in removed -->
 
-  <!-- Signup link -->
-  <div class="signup-link">
-    Don't have an account? <a routerLink="/signup">Signup here</a>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" placeholder="you@example.com" aria-required="true" />
+          <div class="error" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">Enter a valid email</div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" formControlName="password" placeholder="Your password" aria-required="true" />
+          <div class="error" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">Password must be at least 6 characters</div>
+        </div>
+
+        <div class="actions-row">
+          <button class="primary" type="submit" [disabled]="loginForm.invalid || isLoading">{{ isLoading ? 'Logging in...' : 'Login' }}</button>
+          <button type="button" class="link" (click)="onReset()">Reset</button>
+        </div>
+
+        <div class="secondary-row">
+          <button type="button" class="ghost" (click)="onBack()">Back</button>
+          <p class="signup-link">Don't have an account? <a routerLink="/signup">Sign up</a></p>
+        </div>
+      </form>
+    </main>
   </div>
-</div>
 
-<!-- Modal -->
-<!-- Toast -->
-<div class="toast" [ngClass]="{ 'toast-danger': toastType === 'danger' }" *ngIf="toastVisible">
-  <div class="toast-message">{{ toastMessage }}</div>
-  <div class="toast-actions">
-    <button (click)="dismissToast(true)">OK</button>
+  <div class="toast" [ngClass]="{ 'toast-danger': toastType === 'danger' }" *ngIf="toastVisible">
+    <div class="toast-message">{{ toastMessage }}</div>
+    <div class="toast-actions">
+      <button (click)="dismissToast(true)">OK</button>
+    </div>
   </div>
 </div>

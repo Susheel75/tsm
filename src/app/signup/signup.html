@@ -1,48 +1,49 @@
-<div class="signup-container">
-  <h2>Create Account</h2>
-
-  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
-    <!-- Name -->
-    <div>
-      <label for="name">Name</label>
-      <input id="name" type="text" formControlName="name" placeholder="Name" tabindex="1" />
-      <div class="error" *ngIf="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">
-        Name is required (min 3 characters)
+<div class="signup-page">
+  <div class="signup-wrapper">
+    <aside class="brand-panel" aria-hidden="true">
+      <div class="brand-content">
+        <h1>Join TMS</h1>
+        <p>Create your account and start managing tasks efficiently.</p>
       </div>
+    </aside>
+
+    <main class="form-panel">
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+        <h2>Create Account</h2>
+
+        <!-- Social sign-in removed -->
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" type="text" formControlName="name" placeholder="Susheel" tabindex="1" aria-required="true" />
+          <div class="error" *ngIf="signupForm.get('name')?.invalid && signupForm.get('name')?.touched">Name is required (min 3 characters)</div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" placeholder="you@example.com" tabindex="2" aria-required="true" />
+          <div class="error" *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">Enter a valid email</div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" formControlName="password" placeholder="At least 6 characters" tabindex="3" aria-required="true" />
+          <div class="error" *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">Password must be at least 6 characters</div>
+        </div>
+
+        <button class="primary" type="submit" [disabled]="signupForm.invalid || isLoading">Create account</button>
+
+        <p class="terms">By creating an account you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+
+        <p class="login-link">Already have an account? <a [routerLink]="['/login']">Log in</a></p>
+      </form>
+    </main>
+  </div>
+
+  <div class="toast" *ngIf="toastVisible">
+    <div class="toast-message">{{ toastMessage }}</div>
+    <div class="toast-actions">
+      <button (click)="dismissToast(true)">OK</button>
     </div>
-
-    <!-- Email -->
-    <div>
-      <label for="email">Email</label>
-      <input id="email" type="email" formControlName="email" placeholder="ex-susheel@gmail.com" tabindex="2"/>
-      <div class="error" *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
-        Enter a valid email
-      </div>
-    </div>
-
-    <!-- Password -->
-    <div>
-      <label for="password">Password</label>
-      <input id="password" type="password" formControlName="password" placeholder="***********" tabindex="3"/>
-      <div class="error" *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
-        Password must be at least 6 characters
-      </div>
-    </div>
-
-    <button type="submit" [disabled]="signupForm.invalid || isLoading">Signup</button>
-  </form>
-
-  <p class="login-link">
-    Already registered?
-    <a [routerLink]="['/login']">Login here</a>
-  </p>
-</div>
-
-<!--  Modal -->
-<!-- Toast -->
-<div class="toast" *ngIf="toastVisible">
-  <div class="toast-message">{{ toastMessage }}</div>
-  <div class="toast-actions">
-    <button (click)="dismissToast(true)">OK</button>
   </div>
 </div>

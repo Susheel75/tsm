@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { TaskService, Task } from '../services/task.services';
 import { Route, Router } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })
@@ -176,10 +177,32 @@ export class Dashboard implements OnInit {
         alert("Due date must be today or in the future.");
         return;
       }
-      this.taskService.updateTask(this.editingTask.id, this.editingTask).subscribe(() => {
-        this.editingTask = null;
-        this.loadTasks();
-        this.showToast('Task updated successfully');
+      // Optimistic local update: update the item in-place and call API
+      const idx = this.tasks.findIndex(t => t.id === this.editingTask!.id);
+      const original = idx !== -1 ? { ...this.tasks[idx] } : null;
+
+      if (idx !== -1) {
+        this.tasks[idx] = { ...this.tasks[idx], ...this.editingTask } as Task;
+      }
+
+      this.taskService.updateTask(this.editingTask.id, this.editingTask).subscribe({
+        next: (res: any) => {
+          // prefer server-returned object if available
+          const updated = res?.data ?? res;
+          if (updated && typeof updated === 'object' && idx !== -1) {
+            // merge returned fields to keep owner/id etc
+            this.tasks[idx] = { ...this.tasks[idx], ...updated } as Task;
+          }
+          this.editingTask = null;
+          this.showToast('Task updated successfully');
+        },
+        error: (err) => {
+          console.error('Update failed', err);
+          // revert optimistic change
+          if (original && idx !== -1) this.tasks[idx] = original;
+          this.showToast('Failed to update task', 'danger');
+          this.editingTask = null;
+        }
       });
     }
   }
@@ -226,10 +249,46 @@ export class Dashboard implements OnInit {
   }
 
   markComplete(task: Task): void {
-    if (task.id) {
-      const updatedTask = { ...task, completed: true };
-      this.taskService.updateTask(task.id, updatedTask).subscribe(() => this.loadTasks());
+    if (!task.id) return;
+
+    // Optimistic update: update the local task immediately so UI stays responsive
+    const original = { ...task } as Task;
+    try {
+      // set local completed flag
+      const idx = this.tasks.findIndex(t => t.id === task.id);
+      if (idx !== -1) {
+        this.tasks[idx] = { ...this.tasks[idx], completed: true } as Task;
+      }
+
+      // send update to server
+      this.taskService.updateTask(task.id, { ...task, completed: true }).subscribe({
+        next: () => {
+          // success - keep optimistic state
+          this.showToast('Task marked complete', 'success');
+        },
+        error: (err) => {
+          console.error('Mark complete failed', err);
+          // revert local change
+          if (idx !== -1) this.tasks[idx] = original;
+          this.showToast('Failed to mark complete', 'danger');
+        }
+      });
+    } catch (e) {
+      console.error('Error in markComplete', e);
     }
+  }
+
+  // Template-friendly computed properties (avoid arrow functions in templates)
+  get totalTasks(): number {
+    return this.tasks?.length ?? 0;
+  }
+
+  get completedCount(): number {
+    return (this.tasks || []).filter(t => !!t.completed).length;
+  }
+
+  get pendingCount(): number {
+    return (this.tasks || []).filter(t => !t.completed).length;
   }
 }
 
