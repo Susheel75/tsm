@@ -1,0 +1,173 @@
+
+/* Full page gradient background */
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+
+  /* Page gradient */
+  /* background: linear-gradient(130deg, #9c77c4, #6e505f); */
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+
+
+/* Center the signup card */
+.signup-container {
+  width: 350px;
+  margin: 60px auto;
+  padding: 30px;
+  border-radius: 12px;
+
+  /* Gradient background */
+  background: linear-gradient(130deg, #d5c6e4, #a46b88);
+  color: #da0909;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Heading */
+.signup-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #070707;
+}
+
+/* Form fields */
+.signup-container div {
+  margin-bottom: 18px;
+}
+
+.signup-container label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #100f0f;
+  font-size: 14px;
+}
+
+/* Input styles */
+.signup-container input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1); /* semi-transparent for gradient effect */
+  color: #fff;
+  transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.signup-container input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.signup-container input:focus {
+  border-color: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Error message */
+.error {
+  color: #f20f0f;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+/* Button styling */
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(130deg, #2cea17, #5b8852);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #ff4b2b, #ff416c);
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+.login-link {
+  margin-top: 20px;
+  margin-left: 40px;
+  font-size: 15px;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+.login-link a {
+  color: rgb(248, 249, 248);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+
+/* Modal background */
+/* Toast (top-right, green) */
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  left: auto;
+  transform: none;
+  background: linear-gradient(135deg, #2ecc71, #1fa34a);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+  z-index: 1100;
+  min-width: 260px;
+  max-width: 380px;
+}
+
+.toast-message {
+  flex: 1;
+  font-size: 14px;
+}
+
+.toast-actions button {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.toast-actions button:hover {
+  background: rgba(255,255,255,0.04);
+}
